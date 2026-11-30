@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/panel"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/check-password"
+  to = "/.netlify/functions/check-password"
+  status = 200
+
+[[redirects]]
+  from = "/api/sheet"
+  to = "/.netlify/functions/sheet"
+  status = 200
