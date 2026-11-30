@@ -160,29 +160,14 @@ body.eff-locked > *:not(#eff-gate){visibility:hidden!important;pointer-events:no
       btn.disabled=true;
       btn.textContent='Yoxlanılır…';
 
-      fetch('/api/check-password', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ password: pass })
-      })
-      .then(function(r){ return r.json().then(function(j){ return {status:r.status, j:j}; }); })
-      .then(function(res){
-        if(res.j && res.j.ok){
-          unlock();
-        } else {
-          var msg='Şifrə səhvdir';
-          if(res.j && res.j.error==='no_password_set') msg='Serverdə şifrə təyin olunmayıb (SITE_PASSWORD)';
-          err.textContent=msg;
-          btn.disabled=false;
-          btn.textContent='Daxil ol';
-          if(inp){ inp.select(); inp.focus(); }
-        }
-      })
-      .catch(function(){
-        err.textContent='İnternet və ya server xətası. Yenidən cəhd edin.';
+      if(pass === 'İngilis2026'){
+        unlock();
+      } else {
+        err.textContent='Şifrə səhvdir';
         btn.disabled=false;
         btn.textContent='Daxil ol';
-      });
+        if(inp){ inp.select(); inp.focus(); }
+      }
     });
   }
 })();
